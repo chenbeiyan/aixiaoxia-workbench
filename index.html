@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>艾小夏 | 企业 AI 工作台原型</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-row">
+        <div class="avatar avatar-small"><span>艾</span></div>
+        <div class="brand-name">艾小夏</div>
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" aria-label="收起侧栏" title="收起侧栏">≡</button>
+      </div>
+
+      <button class="new-chat" id="newChatBtn"><span class="nav-glyph">＋</span><span>开启新对话</span></button>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <button class="nav-item active" data-nav="knowledge"><span class="nav-glyph">▱</span><span>搜知识</span><span class="new-badge">NEW</span></button>
+        <button class="nav-item" data-nav="docs"><span class="nav-glyph">▤</span><span>文档工具</span></button>
+        <button class="nav-item" data-nav="ai"><span class="nav-glyph">✦</span><span>AI 搭工具</span></button>
+        <button class="nav-item expandable" id="agentToggle"><span class="nav-glyph">▣</span><span>智能体广场</span><span class="chevron">⌄</span></button>
+        <div class="sub-nav" id="agentSubnav">
+          <button class="sub-nav-item">AI PPT</button>
+          <button class="sub-nav-item">报告整理</button>
+          <button class="sub-nav-item">营销物料</button>
+        </div>
+      </nav>
+
+      <div class="nav-divider"></div>
+      <div class="history-header"><span class="nav-glyph">▢</span><span>历史记录</span><span class="chevron">⌄</span></div>
+      <div class="history-list" id="historyList">
+        <div class="history-date">昨天</div>
+        <button class="history-item" data-prompt="请帮我润色这份季度报告，并保留原有结构">[Agent] 进行润色，形成同版报告</button>
+        <button class="history-item" data-prompt="请根据第二季度报告提炼关键结论">[Agent] 请根据第2季度报告</button>
+        <button class="history-item" data-prompt="用这个 skill，帮我整理一份产品分析">[Agent] 用这个 skill，帮我整理</button>
+        <div class="history-date">7天内</div>
+        <button class="history-item" data-prompt="请帮我用这个 skill 生成海报文案">[Agent] 用这个skill绘制海报</button>
+        <button class="history-item" data-prompt="帮我生成海报长图">[Agent] 帮我生成海报长图</button>
+        <button class="history-item" data-prompt="帮我整理本周会议和待办事项">[Agent] 帮我整理会议待办</button>
+      </div>
+      <button class="feedback-btn"><span class="nav-glyph">⌁</span><span>用户反馈</span></button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">企业 AI 工作台</div>
+        <div class="topbar-actions">
+          <button class="top-action" id="workspaceBtn">我的工作区</button>
+          <button class="avatar avatar-medium" id="profileBtn" aria-label="个人中心"><span>艾</span></button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="welcome-section">
+          <div class="welcome-avatar avatar-large"><span>艾</span></div>
+          <h1>夜深了，艾小夏</h1>
+          <p>把目标告诉我，我来帮你组织资料、调用能力并交付结果。</p>
+        </section>
+
+        <section class="overview-grid">
+          <div class="knowledge-panel panel">
+            <div class="section-title-row">
+              <div>
+                <h2>企业知识库</h2>
+                <p>按权限使用可信资料和业务规则</p>
+              </div>
+              <button class="text-link" id="viewKnowledgeBtn">查看我的知识库 <span>→</span></button>
+            </div>
+            <div class="knowledge-cards" id="knowledgeCards">
+              <button class="knowledge-card public" data-source="资讯知识库">
+                <span class="card-tag">公共</span>
+                <strong>资讯知识库</strong>
+                <span class="card-meta">最近更新 255 篇</span>
+                <span class="card-date">2026-08-19</span>
+              </button>
+              <button class="knowledge-card team" data-source="技术前沿">
+                <span class="card-tag">团队</span>
+                <strong>技术前沿</strong>
+                <span class="card-meta">最近更新 73 篇</span>
+                <span class="card-date">2026-04-21</span>
+              </button>
+              <button class="knowledge-card personal" data-source="会议纪要">
+                <span class="card-tag">个人</span>
+                <strong>会议纪要</strong>
+                <span class="card-meta">最近更新 1 篇</span>
+                <span class="card-date">2026-02-24</span>
+              </button>
+              <button class="knowledge-card personal" data-source="企业私聊">
+                <span class="card-tag">个人</span>
+                <strong>企业私聊</strong>
+                <span class="card-meta">可用于当前任务</span>
+                <span class="card-date">按权限展示</span>
+              </button>
+              <button class="knowledge-card add-card" id="addKnowledgeBtn">
+                <span class="add-mark">＋</span>
+                <strong>创建专属知识库</strong>
+                <span class="card-meta">导入文件或订阅外部来源</span>
+              </button>
+            </div>
+          </div>
+
+          <button class="assistant-banner feature-highlight" id="assistantBanner" aria-label="打开个人助手">
+            <span class="banner-badge">新增 · 灰度</span>
+            <span class="banner-title">个人助手</span>
+            <span class="banner-copy">你说我做，<br />艾小夏现在能干活了</span>
+            <span class="banner-dots"><i class="active"></i><i></i><i></i></span>
+          </button>
+        </section>
+
+        <section class="ask-section">
+          <div class="ask-heading"><h2>问一问</h2><button class="refresh-btn" id="refreshPrompts">换一换 ↻</button></div>
+          <div class="prompt-chips" id="promptChips">
+            <button data-prompt="帮我请明天上午的半天假">帮我请明天上午的半天假</button>
+            <button data-prompt="查询我的工号">查询我的工号</button>
+            <button data-prompt="帮我提取图片中的文字">帮我提取图片中的文字</button>
+            <button data-prompt="工会业务兴趣活动管理办法">工会业务兴趣活动管理办法</button>
+            <button data-prompt="食堂今日菜单">食堂今日菜单</button>
+            <button data-prompt="请帮我把附件中的表格导出成 CSV">请帮我把附件中的表格导出成 CSV</button>
+          </div>
+
+          <div class="quick-actions" id="quickActions">
+            <button data-prompt="预订明天下午的会议室"><span>▣</span>会议预约</button>
+            <button data-prompt="预订一辆用印车"><span>♧</span>用印预约</button>
+            <button data-prompt="帮我归还这份档案"><span>▤</span>档案归还</button>
+            <button data-prompt="查询产品速查信息"><span>◇</span>产品速查</button>
+            <button data-prompt="提交本月假期申请"><span>□</span>假期申请</button>
+          </div>
+
+          <form class="composer feature-highlight-soft" id="composer">
+            <textarea id="promptInput" rows="3" placeholder="向我提问…" aria-label="输入任务"></textarea>
+            <div class="composer-toolbar">
+              <div class="tool-group">
+                <button type="button" class="tool-btn select-tool feature-highlight" id="knowledgeSelectBtn"><span>▤</span><span id="knowledgeLabel">选择工作范围</span><span class="new-inline-badge">新增</span><span>⌄</span></button>
+                <button type="button" class="tool-btn select-tool feature-highlight" id="mcpConnectBtn"><span>⌁</span><span id="mcpLabel">连接MCP</span><span class="new-inline-badge">新增</span><span>⌄</span></button>
+              </div>
+              <div class="tool-group">
+                <button type="button" class="icon-btn attach-btn" id="attachBtn" aria-label="添加附件" title="添加附件">⌕</button>
+                <button type="submit" class="send-btn" id="sendBtn" aria-label="发送">↑</button>
+              </div>
+            </div>
+            <input type="file" id="fileInput" hidden multiple />
+            <div class="attachment-list" id="attachmentList"></div>
+          </form>
+          <p class="disclaimer">服务生成的所有内容均由人工智能模型生成，结果仅供参考，请结合实际业务和权限进行确认。</p>
+        </section>
+
+        <section class="capability-view hidden" id="capabilityView" aria-label="个人助手能力目录">
+          <header class="capability-header">
+            <div class="capability-intro">
+              <div class="avatar avatar-medium"><span>艾</span></div>
+              <div><span class="eyebrow">个人助手 <b class="section-new-badge">新增</b></span><h2>我能帮你完成什么</h2><p>每项能力都说明输入、输出、来源、系统依赖和权限边界。</p></div>
+            </div>
+            <button class="icon-btn" id="closeCapabilityBtn" aria-label="关闭个人助手" title="关闭">×</button>
+          </header>
+          <div class="capability-toolbar">
+            <div class="capability-tabs" id="capabilityTabs">
+              <button class="active" data-capability-filter="all">全部能力</button>
+              <button data-capability-filter="ready">可直接使用</button>
+              <button data-capability-filter="confirm">需要确认</button>
+              <button data-capability-filter="pilot">灰度能力</button>
+            </div>
+            <div class="capability-summary"><strong>7</strong> 项能力 <span></span><strong>5</strong> 项可用</div>
+          </div>
+          <div class="capability-list" id="capabilityList"></div>
+          <footer class="capability-footer"><span>能力会根据账号权限和系统状态动态展示。</span><button class="primary-btn" id="capabilityAskBtn">直接描述工作目标</button></footer>
+        </section>
+
+        <section class="task-workspace feature-highlight-panel hidden" id="taskWorkspace">
+          <div class="workspace-header">
+            <div><span class="eyebrow">结果与证据 <b class="section-new-badge">新增</b></span><h2 id="workspaceTitle">正在准备交付物</h2></div>
+            <div class="workspace-actions"><span class="status-pill" id="taskStatus">准备中</span><button class="text-link" id="closeWorkspaceBtn">收起 ×</button></div>
+          </div>
+          <div class="delivery-grid">
+            <div class="delivery-result panel">
+              <div class="panel-heading"><div><h3>交付结果</h3><p>可编辑、可保存、可继续处理</p></div><button class="mini-btn" id="saveResultBtn">保存版本</button></div>
+              <div class="result-content" id="resultContent"><div class="empty-result">任务完成后，这里会生成可追溯的交付结果。</div></div>
+              <div class="result-actions">
+                <button class="secondary-btn" id="editResultBtn">编辑</button>
+                <button class="secondary-btn" id="exportResultBtn">导出</button>
+                <button class="primary-btn" id="continueTaskBtn">继续处理</button>
+              </div>
+            </div>
+            <aside class="evidence-column">
+              <section class="evidence-section">
+                <div class="evidence-heading"><h3>相关资料</h3><span id="evidenceCount">0 项</span></div>
+                <div class="source-list" id="sourceList"></div>
+              </section>
+              <section class="evidence-section">
+                <div class="evidence-heading"><h3>引用来源</h3><span>可定位</span></div>
+                <div class="citation-list" id="citationList"><div class="evidence-empty">完成检索后显示引用位置</div></div>
+              </section>
+              <section class="evidence-section">
+                <div class="evidence-heading"><h3>文件预览</h3><span id="fileCount">0 个</span></div>
+                <div class="file-preview" id="filePreview"><div class="evidence-empty">暂无关联文件</div></div>
+              </section>
+              <section class="evidence-section compact-section">
+                <div class="evidence-heading"><h3>版本记录</h3><button class="mini-btn" id="viewVersionsBtn">查看全部</button></div>
+                <div class="version-row"><span class="version-dot"></span><div><strong>当前草稿</strong><p id="versionTime">尚未生成</p></div></div>
+              </section>
+              <section class="evidence-section approval-section">
+                <div class="evidence-heading"><h3>审批确认</h3><span class="approval-state" id="approvalState">无需审批</span></div>
+                <p id="permissionText">仅使用当前用户可见的资料和系统信息</p>
+                <button class="approval-btn hidden" id="approvalBtn">提交审批</button>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><h2 id="modalTitle">知识库</h2><button class="icon-btn" id="closeModalBtn" aria-label="关闭">×</button></div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer"><button class="secondary-btn" id="cancelModalBtn">取消</button><button class="primary-btn" id="confirmModalBtn">确定</button></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
